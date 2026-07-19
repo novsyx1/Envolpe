@@ -1,0 +1,110 @@
+body{
+    display: grid;
+    place-items: center;
+    min-height: 100vh;
+    background: #D90000;
+}
+.container{
+    position: relative;
+}
+.sorry{
+    position: relative;
+    top: 40px;
+    cursor: pointer;
+    animation: up 3s linear infinite;
+}
+.envelope{
+    position: relative;
+    width: 400px;
+    height: 200px;
+    background: #000000;
+    display: grid;
+    place-items: center;
+}
+.envelope::before{
+    content: '';
+    position: absolute;
+    width: 282px;
+    height: 282px;
+    background: #000000;
+    transform: rotate(45deg);
+    top: -142px;
+    left: 59px;
+    border-radius: 40px 0 0 0;
+}
+.front{
+    position: absolute;
+    border-right: 280px solid #171717;
+    border-top: 95px solid transparent;
+    border-bottom: 100px solid transparent;
+    left: 120px;
+    top: 0px;
+    width: 0px;
+    height: 10px;
+    z-index: 2;
+}
+.front::before{
+    position: absolute;
+    content: '';
+    border-left: 400px solid #1b1b1b;
+    border-top: 195px solid transparent;
+    left: -120px;
+    top: -95px;
+    height: 10px;
+
+}
+.card{
+    position: relative;
+    width: 400px;
+    height: 164px;
+    background: #ffffff;
+    border-radius: 2px;
+    display: grid;
+    place-items: center;
+    transition: 1s;
+}
+.card::before{
+    content: '';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    bottom: 10px;
+    border: 2px solid #000000;
+    border-style: dashed;
+}
+.sorry:hover .card{
+    transform: translateY(-120px)
+}
+.card .text{
+    font-size: 13px;
+    text-align:center;
+    line-height: 20px;
+}
+@keyframes up{
+    0%, 100%{
+        transform: translateY(0);
+    }
+    50%{
+        transform: translateY(-30px);
+    }
+}
+.sorry::before{
+    content: '';
+    position: absolute;
+    width: 430px;
+    height: 25px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .3);
+    top: 233px;
+    left: -15px;
+    animation: scale 3s linear infinite;
+}
+@keyframes scale{
+    0%, 100%{
+        transform: scaleX(1);
+    }
+    50%{
+        transform: scaleX(.85);
+    }
+}
